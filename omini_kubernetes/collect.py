@@ -295,6 +295,23 @@ def pod_state(pod: dict[str, Any]) -> str | None:
     return phase.lower() or None
 
 
+def pod_facts(pod: dict[str, Any], pod_name: str, ip: str) -> dict[str, Any]:
+    """What an app's panel shows of the pod behind it, for an Omini whose
+    Container knows these fields (an older one rejects them): the pod's own
+    name, its readiness, the restarts of its containers, its address and when
+    it started."""
+    status = pod.get("status") or {}
+    counts = [s.get("restartCount") for s in statuses(pod).values()]
+    facts = {
+        "instance": pod_name,
+        "ip": ip if ip and ip != "host network" else None,
+        "health": "ready" if pod_ready(pod) else "not ready",
+        "restarts": sum(c for c in counts if isinstance(c, int)) if counts else None,
+        "started_at": status.get("startTime") or None,
+    }
+    return {k: v for k, v in facts.items() if v is not None and k in Container.model_fields}
+
+
 def container_service(spec: dict[str, Any], status: dict[str, Any], ip: str) -> Service:
     """One of the pod's containers: its image, readiness, restarts and the
     pod's address."""
@@ -323,8 +340,6 @@ def published(pod: dict[str, Any]) -> list[ContainerPort]:
     """The ports a pod publishes on its node: hostPort, or every container
     port of a pod on the host network."""
     spec = pod.get("spec") or {}
-    if SERVICE_LB in (meta(pod).get("labels") or {}):
-        return []  # k3s's ServiceLB: the ports are its Service's pods' (see balanced)
     host_network = bool(spec.get("hostNetwork"))
     seen: dict[tuple[int, str], ContainerPort] = {}
     for c in spec.get("containers") or []:
@@ -419,14 +434,15 @@ def pod_device(pod: dict[str, Any], key: str, name: str, node: Node) -> Device:
             **{
                 k: v
                 for k, v in {
-                    "name": pod_name,
+                    "name": name,  # the workload: the app the scan finds is named after it
                     "image": image,
                     "stack": ns,
                     "state": pod_state(pod),
                     "ports": published(pod),
                 }.items()
                 if v not in (None, "", [])
-            }
+            },
+            **pod_facts(pod, pod_name, ip),
         ),
     )
 
@@ -724,6 +740,10 @@ def read_cluster(c: Client, cfg: Config) -> Cluster:
     shown: list[dict[str, Any]] = []
     for p in raw_pods:
         if skipped(p):
+            continue
+        if SERVICE_LB in (meta(p).get("labels") or {}):
+            # k3s's ServiceLB: plumbing of its Service, whose ports are the
+            # pods behind it (see balanced); shown, it doubles every app.
             continue
         if not system_pods and ns_name(p)[0] in SYSTEM_NAMESPACES:
             continue

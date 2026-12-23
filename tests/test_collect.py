@@ -88,12 +88,20 @@ def test_pods_hang_under_the_node_that_runs_them(k8s, cfg):
     assert nb.remote_platform == "Kubernetes"
     ct = grafana.container
     assert (ct.name, ct.image, ct.stack, ct.state) == (
-        "grafana-6d8f7b9c5d-q4r7t",
+        "grafana",
         "docker.io/grafana/grafana:11.4.0",
         "monitoring",
         "running",
     )
     assert ct.ports is None  # it publishes nothing on its node
+    # The pod itself, for the panel of the app it merges into.
+    assert (ct.instance, ct.ip, ct.health, ct.restarts) == (
+        "grafana-6d8f7b9c5d-q4r7t",
+        "10.42.1.6",
+        "ready",
+        0,
+    )
+    assert ct.started_at.isoformat() == "2026-11-02T10:14:07+00:00"
     [svc] = grafana.services
     assert (svc.name, svc.running) == ("grafana", True)
     assert svc.description == "docker.io/grafana/grafana:11.4.0 · ready · 10.42.1.6"
@@ -103,18 +111,31 @@ def test_every_pod_has_a_node(k8s, cfg):
     devices = collect(cfg)
     nodes = {d.key for d in devices if d.key.startswith("k8s:node:")}
     pods = kinds(devices, "Kubernetes pod")
-    assert len(pods) == 14
+    assert len(pods) == 12  # the ServiceLB pods are left out
     for p in pods:
         [nb] = p.neighbors
         assert nb.remote_key in nodes, p.key
 
 
+def test_an_older_omini_gets_no_pod_facts(k8s, cfg, monkeypatch):
+    # An Omini before 1.14 rejects the Container fields it does not know.
+    from omini_sdk.models import Container
+
+    fields = {k: v for k, v in Container.model_fields.items() if k not in POD_FACTS}
+    monkeypatch.setattr(Container, "model_fields", fields)
+    ct = by_key(collect(cfg))["k8s:pod:monitoring/grafana"].container
+    assert all(getattr(ct, k) is None for k in POD_FACTS)
+
+
+POD_FACTS = ("instance", "ip", "health", "restarts", "started_at")
+
+
 def test_completed_evicted_and_unscheduled_pods_are_left_out(k8s, cfg):
-    names = {d.container.name for d in kinds(collect(cfg), "Kubernetes pod")}
-    assert not any(n.startswith("helm-install-") for n in names)  # Job pods that completed
-    assert "jellyfin-7f9c8d6b5-old12" not in names  # evicted
-    assert "report-builder-7b9d8c6f5-pq9rs" not in names  # pending, on no node yet
-    assert "jellyfin-7f9c8d6b5-m2n4p" in names
+    keys = {d.key for d in kinds(collect(cfg), "Kubernetes pod")}
+    assert not any("helm-install-" in k for k in keys)  # Job pods that completed
+    assert "k8s:pod:media/jellyfin#2" not in keys  # evicted (the running one is "jellyfin")
+    assert "k8s:pod:media/jellyfin" in keys
+    assert not any("report-builder" in k for k in keys)  # pending, on no node yet
 
 
 def test_replicas_and_daemonsets_get_stable_keys(k8s, cfg):
@@ -123,9 +144,8 @@ def test_replicas_and_daemonsets_get_stable_keys(k8s, cfg):
     assert devices["k8s:pod:apps/whoami"].name == "whoami"
     assert devices["k8s:pod:apps/whoami#2"].name == "whoami.2"
     # A DaemonSet's pod is one per node.
-    for node in ("k3s-01", "k3s-02"):
-        d = devices[f"k8s:pod:kube-system/svclb-traefik-7c1e2a3b@{node}"]
-        assert d.neighbors[0].remote_key == f"k8s:node:{node}"
+    d = devices["k8s:pod:monitoring/node-exporter@k3s-01"]
+    assert d.name == "node-exporter" and d.neighbors[0].remote_key == "k8s:node:k3s-01"
     # A StatefulSet's pods have stable names of their own.
     assert devices["k8s:pod:homeassistant/home-assistant-0"].name == "home-assistant-0"
 
@@ -169,10 +189,9 @@ def test_a_host_port(k8s, cfg):
 
 def test_a_load_balancer_is_published_by_the_pods_behind_it(k8s, cfg):
     devices = by_key(collect(cfg))
-    # k3s's ServiceLB pods forward the node's 80 and 443 to Traefik: they are
-    # no app of their own.
-    for node in ("k3s-01", "k3s-02"):
-        assert devices[f"k8s:pod:kube-system/svclb-traefik-7c1e2a3b@{node}"].container.ports is None
+    # k3s's ServiceLB pods forward the node's 80 and 443 to Traefik: plumbing
+    # of the Service, not shown (each would double the app).
+    assert not any("svclb-" in k for k in devices)
     # Traefik publishes them, on the load balancer's addresses (every node).
     traefik = devices["k8s:pod:kube-system/traefik"]
     assert traefik.neighbors[0].remote_ip == "192.168.1.53"
@@ -337,7 +356,7 @@ def test_refused_optional_reads_are_listed_by_the_connection_test(k8s, cfg):
     k8s.errors["/apis/traefik.io/"] = 403
     k8s.errors["/apis/networking.k8s.io/"] = 403
     msg = connection_test(cfg)
-    assert msg.startswith("Connected to Kubernetes v1.31.4+k3s1: 3 nodes, 14 pods")
+    assert msg.startswith("Connected to Kubernetes v1.31.4+k3s1: 3 nodes, 12 pods")
     assert (
         "Not allowed: list ingresses.networking.k8s.io (the omini ClusterRole in the README)" in msg
     )
@@ -401,7 +420,7 @@ def test_the_address_and_token_are_required(k8s):
 def test_lists_are_read_in_pages(k8s, cfg):
     k8s.page = 4
     devices = collect(cfg)
-    assert len(kinds(devices, "Kubernetes pod")) == 14
+    assert len(kinds(devices, "Kubernetes pod")) == 12
     pod_reads = [r for r in k8s.calls if r.url.path == "/api/v1/pods"]
     assert len(pod_reads) == 5  # 18 pods, 4 a page
     assert pod_reads[1].url.params["continue"] == "4"
@@ -416,7 +435,7 @@ def test_only_reads(k8s, cfg):
 
 def test_connection_test(k8s, cfg):
     assert connection_test(cfg) == (
-        "Connected to Kubernetes v1.31.4+k3s1: 3 nodes, 14 pods (6 in kube-system), "
+        "Connected to Kubernetes v1.31.4+k3s1: 3 nodes, 12 pods (4 in kube-system), "
         "1 not on a node yet, 4 apps published by 6 Ingresses and 2 IngressRoutes"
     )
 
@@ -439,4 +458,4 @@ def test_the_sdk_accepts_the_devices(k8s, cfg):
     response, code = run.handle(
         json.dumps({"protocol": 1, "action": "collect", "config": dict(cfg), "state_dir": "/tmp/s"})
     )
-    assert code == 0 and len(response["devices"]) == 3 + 14 + 4
+    assert code == 0 and len(response["devices"]) == 3 + 12 + 4
