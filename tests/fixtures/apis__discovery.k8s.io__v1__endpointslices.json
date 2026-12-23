@@ -1,0 +1,429 @@
+{
+  "kind": "EndpointSliceList",
+  "apiVersion": "discovery.k8s.io/v1",
+  "metadata": {
+    "resourceVersion": "184467"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "kubernetes",
+        "namespace": "default",
+        "uid": "00000000-0000-0000-0000-00005eed0031",
+        "resourceVersion": "201",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/skip-mirror": "true",
+          "kubernetes.io/service-name": "kubernetes"
+        }
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "192.168.1.52"
+          ],
+          "conditions": {
+            "ready": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "https",
+          "port": 6443,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "kube-dns-h8w2k",
+        "generateName": "kube-dns-",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0032",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "kube-dns"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "kube-dns",
+            "uid": "00000000-0000-0000-0000-00005eed0033",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.0.4"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-01",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "kube-system",
+            "name": "coredns-ccb96694c-7nqzm",
+            "uid": "00000000-0000-0000-0000-00005eed0004"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "dns",
+          "port": 53,
+          "protocol": "UDP"
+        },
+        {
+          "name": "dns-tcp",
+          "port": 53,
+          "protocol": "TCP"
+        },
+        {
+          "name": "metrics",
+          "port": 9153,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "traefik-m4x7p",
+        "generateName": "traefik-",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0034",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "traefik"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "traefik",
+            "uid": "00000000-0000-0000-0000-00005eed0035",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.1.4"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-02",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "kube-system",
+            "name": "traefik-57b79cf995-p6x8w",
+            "uid": "00000000-0000-0000-0000-00005eed000a"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "web",
+          "port": 8000,
+          "protocol": "TCP"
+        },
+        {
+          "name": "websecure",
+          "port": 8443,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "grafana-r2d9q",
+        "generateName": "grafana-",
+        "namespace": "monitoring",
+        "uid": "00000000-0000-0000-0000-00005eed0036",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "grafana"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "grafana",
+            "uid": "00000000-0000-0000-0000-00005eed0037",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.1.6"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-02",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "monitoring",
+            "name": "grafana-6d8f7b9c5d-q4r7t",
+            "uid": "00000000-0000-0000-0000-00005eed0014"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "service",
+          "port": 3000,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "jellyfin-c5v8n",
+        "generateName": "jellyfin-",
+        "namespace": "media",
+        "uid": "00000000-0000-0000-0000-00005eed0038",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "jellyfin"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "jellyfin",
+            "uid": "00000000-0000-0000-0000-00005eed0039",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.1.7"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-02",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "media",
+            "name": "jellyfin-7f9c8d6b5-m2n4p",
+            "uid": "00000000-0000-0000-0000-00005eed0018"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "http",
+          "port": 8096,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "whoami-j3k6t",
+        "generateName": "whoami-",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed003a",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "whoami"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "whoami",
+            "uid": "00000000-0000-0000-0000-00005eed003b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.1.9"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-02",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "apps",
+            "name": "whoami-5d8c7b6f9-b8d4k",
+            "uid": "00000000-0000-0000-0000-00005eed001c"
+          }
+        },
+        {
+          "addresses": [
+            "10.42.1.10"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-02",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "apps",
+            "name": "whoami-5d8c7b6f9-zr2fn",
+            "uid": "00000000-0000-0000-0000-00005eed001e"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "http",
+          "port": 80,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "broken-api-w9e1y",
+        "generateName": "broken-api-",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed003c",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "broken-api"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "broken-api",
+            "uid": "00000000-0000-0000-0000-00005eed003d",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "10.42.2.4"
+          ],
+          "conditions": {
+            "ready": false,
+            "serving": false,
+            "terminating": false
+          },
+          "nodeName": "k3s-03",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "apps",
+            "name": "broken-api-5c6d7e8f9-zz1x2",
+            "uid": "00000000-0000-0000-0000-00005eed0020"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "",
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "home-assistant-p0o9i",
+        "generateName": "home-assistant-",
+        "namespace": "homeassistant",
+        "uid": "00000000-0000-0000-0000-00005eed003e",
+        "resourceVersion": "183950",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+          "kubernetes.io/service-name": "home-assistant"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "name": "home-assistant",
+            "uid": "00000000-0000-0000-0000-00005eed003f",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "addressType": "IPv4",
+      "endpoints": [
+        {
+          "addresses": [
+            "192.168.1.52"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "k3s-01",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "homeassistant",
+            "name": "home-assistant-0",
+            "uid": "00000000-0000-0000-0000-00005eed0026"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "http",
+          "port": 8123,
+          "protocol": "TCP"
+        }
+      ]
+    }
+  ]
+}

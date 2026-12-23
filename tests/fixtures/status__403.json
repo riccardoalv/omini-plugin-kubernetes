@@ -1,0 +1,13 @@
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "ingressroutes.traefik.io is forbidden: User \"system:serviceaccount:omini:omini\" cannot list resource \"ingressroutes\" in API group \"traefik.io\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "group": "traefik.io",
+    "kind": "ingressroutes"
+  },
+  "code": 403
+}

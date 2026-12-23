@@ -1,0 +1,2101 @@
+{
+  "kind": "PodList",
+  "apiVersion": "v1",
+  "metadata": {
+    "resourceVersion": "184467"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "coredns-ccb96694c-7nqzm",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0004",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "k8s-app": "kube-dns",
+          "pod-template-hash": "ccb96694c"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "coredns-ccb96694c",
+            "uid": "00000000-0000-0000-0000-00005eed0005",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "coredns",
+            "image": "rancher/mirrored-coredns-coredns:1.12.0",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 53,
+                "protocol": "UDP",
+                "name": "dns"
+              },
+              {
+                "containerPort": 53,
+                "protocol": "TCP",
+                "name": "dns-tcp"
+              },
+              {
+                "containerPort": 9153,
+                "protocol": "TCP",
+                "name": "metrics"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.4",
+        "podIPs": [
+          {
+            "ip": "10.42.0.4"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "coredns",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/mirrored-coredns-coredns:1.12.0",
+            "imageID": "rancher/mirrored-coredns-coredns@sha256:504cc9f0fd9d55699c6583f2a0c2c484504cc9f0fd9d55699c6583f2a0c2c484",
+            "containerID": "containerd://cd25af455a5d5e009200e7206f386688cd25af455a5d5e009200e7206f386688",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "local-path-provisioner-5cf85fd84d-dbr2v",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0006",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "local-path-provisioner",
+          "pod-template-hash": "5cf85fd84d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "local-path-provisioner-5cf85fd84d",
+            "uid": "00000000-0000-0000-0000-00005eed0007",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "local-path-provisioner",
+            "image": "rancher/local-path-provisioner:v0.0.30",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.5",
+        "podIPs": [
+          {
+            "ip": "10.42.0.5"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "local-path-provisioner",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/local-path-provisioner:v0.0.30",
+            "imageID": "rancher/local-path-provisioner@sha256:80fd343488795194bf539be45262cd2180fd343488795194bf539be45262cd21",
+            "containerID": "containerd://812eb700710858dd890c9696acdd686c812eb700710858dd890c9696acdd686c",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "metrics-server-5985cbc9d7-k8x5q",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0008",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "k8s-app": "metrics-server",
+          "pod-template-hash": "5985cbc9d7"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "metrics-server-5985cbc9d7",
+            "uid": "00000000-0000-0000-0000-00005eed0009",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "metrics-server",
+            "image": "rancher/mirrored-metrics-server:v0.7.2",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 10250,
+                "protocol": "TCP",
+                "name": "https"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.6",
+        "podIPs": [
+          {
+            "ip": "10.42.0.6"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "metrics-server",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/mirrored-metrics-server:v0.7.2",
+            "imageID": "rancher/mirrored-metrics-server@sha256:a4a7a38835745f76b3f5dd5406bff93ba4a7a38835745f76b3f5dd5406bff93b",
+            "containerID": "containerd://05914efbcd5b56e8b8abb7f3bc35f54905914efbcd5b56e8b8abb7f3bc35f549",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "traefik-57b79cf995-p6x8w",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed000a",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app.kubernetes.io/instance": "traefik-kube-system",
+          "app.kubernetes.io/name": "traefik",
+          "pod-template-hash": "57b79cf995"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "traefik-57b79cf995",
+            "uid": "00000000-0000-0000-0000-00005eed000b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "traefik",
+            "image": "rancher/mirrored-library-traefik:3.3.2",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 9100,
+                "protocol": "TCP",
+                "name": "metrics"
+              },
+              {
+                "containerPort": 8080,
+                "protocol": "TCP",
+                "name": "traefik"
+              },
+              {
+                "containerPort": 8000,
+                "protocol": "TCP",
+                "name": "web"
+              },
+              {
+                "containerPort": 8443,
+                "protocol": "TCP",
+                "name": "websecure"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.4",
+        "podIPs": [
+          {
+            "ip": "10.42.1.4"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "traefik",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/mirrored-library-traefik:3.3.2",
+            "imageID": "rancher/mirrored-library-traefik@sha256:6e2dd2fcbf235c56b9a9515ca1a705a16e2dd2fcbf235c56b9a9515ca1a705a1",
+            "containerID": "containerd://454b635d73b9538e93f4b7be8f27bd09454b635d73b9538e93f4b7be8f27bd09",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "svclb-traefik-7c1e2a3b-x9k2l",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed000c",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "svclb-traefik-7c1e2a3b",
+          "controller-revision-hash": "6c8d7b9f5",
+          "pod-template-generation": "1",
+          "svccontroller.k3s.cattle.io/svcname": "traefik",
+          "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "svclb-traefik-7c1e2a3b",
+            "uid": "00000000-0000-0000-0000-00005eed000d",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "lb-tcp-80",
+            "image": "rancher/klipper-lb:v0.4.9",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP",
+                "name": "lb-tcp-80",
+                "hostPort": 80
+              }
+            ]
+          },
+          {
+            "name": "lb-tcp-443",
+            "image": "rancher/klipper-lb:v0.4.9",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 443,
+                "protocol": "TCP",
+                "name": "lb-tcp-443",
+                "hostPort": 443
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.7",
+        "podIPs": [
+          {
+            "ip": "10.42.0.7"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "lb-tcp-80",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-lb:v0.4.9",
+            "imageID": "rancher/klipper-lb@sha256:e200bf316a1a5962a7ab55ef4a18f89ee200bf316a1a5962a7ab55ef4a18f89e",
+            "containerID": "containerd://7e4de47ef24e557788edbff1e3f72fb27e4de47ef24e557788edbff1e3f72fb2",
+            "started": true,
+            "lastState": {}
+          },
+          {
+            "name": "lb-tcp-443",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-lb:v0.4.9",
+            "imageID": "rancher/klipper-lb@sha256:e200bf316a1a5962a7ab55ef4a18f89ee200bf316a1a5962a7ab55ef4a18f89e",
+            "containerID": "containerd://e2b4ee94397c55acb0c3e37806e96837e2b4ee94397c55acb0c3e37806e96837",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "svclb-traefik-7c1e2a3b-q7w3e",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed000e",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "svclb-traefik-7c1e2a3b",
+          "controller-revision-hash": "6c8d7b9f5",
+          "pod-template-generation": "1",
+          "svccontroller.k3s.cattle.io/svcname": "traefik",
+          "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "svclb-traefik-7c1e2a3b",
+            "uid": "00000000-0000-0000-0000-00005eed000f",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "lb-tcp-80",
+            "image": "rancher/klipper-lb:v0.4.9",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP",
+                "name": "lb-tcp-80",
+                "hostPort": 80
+              }
+            ]
+          },
+          {
+            "name": "lb-tcp-443",
+            "image": "rancher/klipper-lb:v0.4.9",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 443,
+                "protocol": "TCP",
+                "name": "lb-tcp-443",
+                "hostPort": 443
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.5",
+        "podIPs": [
+          {
+            "ip": "10.42.1.5"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "lb-tcp-80",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-lb:v0.4.9",
+            "imageID": "rancher/klipper-lb@sha256:e200bf316a1a5962a7ab55ef4a18f89ee200bf316a1a5962a7ab55ef4a18f89e",
+            "containerID": "containerd://7e4de47ef24e557788edbff1e3f72fb27e4de47ef24e557788edbff1e3f72fb2",
+            "started": true,
+            "lastState": {}
+          },
+          {
+            "name": "lb-tcp-443",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-lb:v0.4.9",
+            "imageID": "rancher/klipper-lb@sha256:e200bf316a1a5962a7ab55ef4a18f89ee200bf316a1a5962a7ab55ef4a18f89e",
+            "containerID": "containerd://e2b4ee94397c55acb0c3e37806e96837e2b4ee94397c55acb0c3e37806e96837",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik-crd-4k7tq",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0010",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "batch.kubernetes.io/job-name": "helm-install-traefik-crd",
+          "job-name": "helm-install-traefik-crd"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "name": "helm-install-traefik-crd",
+            "uid": "00000000-0000-0000-0000-00005eed0011",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "helm",
+            "image": "rancher/klipper-helm:v0.9.3-build20241008",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.8",
+        "podIPs": [
+          {
+            "ip": "10.42.0.8"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "helm",
+            "state": {
+              "terminated": {
+                "reason": "Completed",
+                "exitCode": 1,
+                "startedAt": "2026-11-02T10:14:07Z",
+                "finishedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": false,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-helm:v0.9.3-build20241008",
+            "imageID": "rancher/klipper-helm@sha256:005b11b272645113967b44b48d414aad005b11b272645113967b44b48d414aad",
+            "containerID": "containerd://0313640c8f045ff29dfaf456f47a38ff0313640c8f045ff29dfaf456f47a38ff",
+            "started": false,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik-9xq2z",
+        "namespace": "kube-system",
+        "uid": "00000000-0000-0000-0000-00005eed0012",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "batch.kubernetes.io/job-name": "helm-install-traefik",
+          "job-name": "helm-install-traefik"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "name": "helm-install-traefik",
+            "uid": "00000000-0000-0000-0000-00005eed0013",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "helm",
+            "image": "rancher/klipper-helm:v0.9.3-build20241008",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.9",
+        "podIPs": [
+          {
+            "ip": "10.42.0.9"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "helm",
+            "state": {
+              "terminated": {
+                "reason": "Completed",
+                "exitCode": 1,
+                "startedAt": "2026-11-02T10:14:07Z",
+                "finishedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": false,
+            "restartCount": 0,
+            "image": "docker.io/rancher/klipper-helm:v0.9.3-build20241008",
+            "imageID": "rancher/klipper-helm@sha256:005b11b272645113967b44b48d414aad005b11b272645113967b44b48d414aad",
+            "containerID": "containerd://0313640c8f045ff29dfaf456f47a38ff0313640c8f045ff29dfaf456f47a38ff",
+            "started": false,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana-6d8f7b9c5d-q4r7t",
+        "namespace": "monitoring",
+        "uid": "00000000-0000-0000-0000-00005eed0014",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app.kubernetes.io/name": "grafana",
+          "app.kubernetes.io/instance": "grafana",
+          "pod-template-hash": "6d8f7b9c5d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "grafana-6d8f7b9c5d",
+            "uid": "00000000-0000-0000-0000-00005eed0015",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "grafana",
+            "image": "docker.io/grafana/grafana:11.4.0",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 3000,
+                "protocol": "TCP",
+                "name": "grafana"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.6",
+        "podIPs": [
+          {
+            "ip": "10.42.1.6"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "grafana",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/grafana/grafana:11.4.0",
+            "imageID": "docker.io/grafana/grafana@sha256:ede2ad5c54aa5715964bff6fde4ff1d1ede2ad5c54aa5715964bff6fde4ff1d1",
+            "containerID": "containerd://f12ecbec31cf53329bccf84d9890f56bf12ecbec31cf53329bccf84d9890f56b",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-exporter-5mz8c",
+        "namespace": "monitoring",
+        "uid": "00000000-0000-0000-0000-00005eed0016",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app.kubernetes.io/name": "node-exporter",
+          "controller-revision-hash": "7f6b5c9d8"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "node-exporter",
+            "uid": "00000000-0000-0000-0000-00005eed0017",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "node-exporter",
+            "image": "quay.io/prometheus/node-exporter:v1.8.2",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 9100,
+                "protocol": "TCP",
+                "name": "metrics"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirstWithHostNet",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01",
+        "hostNetwork": true
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "192.168.1.52",
+        "podIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "node-exporter",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "quay.io/prometheus/node-exporter:v1.8.2",
+            "imageID": "quay.io/prometheus/node-exporter@sha256:11a638aa775459918b41c0d965a37f7611a638aa775459918b41c0d965a37f76",
+            "containerID": "containerd://f62fefdf31e356f0a1eeb632b967d1dcf62fefdf31e356f0a1eeb632b967d1dc",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "jellyfin-7f9c8d6b5-m2n4p",
+        "namespace": "media",
+        "uid": "00000000-0000-0000-0000-00005eed0018",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "jellyfin",
+          "pod-template-hash": "7f9c8d6b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "jellyfin-7f9c8d6b5",
+            "uid": "00000000-0000-0000-0000-00005eed0019",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "jellyfin",
+            "image": "jellyfin/jellyfin:10.10.3",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 8096,
+                "protocol": "TCP",
+                "name": "http"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.7",
+        "podIPs": [
+          {
+            "ip": "10.42.1.7"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "jellyfin",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/jellyfin/jellyfin:10.10.3",
+            "imageID": "jellyfin/jellyfin@sha256:19a01c5f8fbe50cbaccefd28ad70b53819a01c5f8fbe50cbaccefd28ad70b538",
+            "containerID": "containerd://13a5bf6c41445057976d0cc6d04ffad613a5bf6c41445057976d0cc6d04ffad6",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "jellyfin-7f9c8d6b5-old12",
+        "namespace": "media",
+        "uid": "00000000-0000-0000-0000-00005eed001a",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "jellyfin",
+          "pod-template-hash": "7f9c8d6b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "jellyfin-7f9c8d6b5",
+            "uid": "00000000-0000-0000-0000-00005eed001b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "jellyfin",
+            "image": "jellyfin/jellyfin:10.10.3",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 8096,
+                "protocol": "TCP",
+                "name": "http"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Failed",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.8",
+        "podIPs": [
+          {
+            "ip": "10.42.1.8"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "jellyfin",
+            "state": {
+              "terminated": {
+                "reason": "ContainerStatusUnknown",
+                "exitCode": 1,
+                "startedAt": "2026-11-02T10:14:07Z",
+                "finishedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": false,
+            "restartCount": 0,
+            "image": "docker.io/jellyfin/jellyfin:10.10.3",
+            "imageID": "jellyfin/jellyfin@sha256:19a01c5f8fbe50cbaccefd28ad70b53819a01c5f8fbe50cbaccefd28ad70b538",
+            "containerID": "containerd://13a5bf6c41445057976d0cc6d04ffad613a5bf6c41445057976d0cc6d04ffad6",
+            "started": false,
+            "lastState": {}
+          }
+        ],
+        "reason": "Evicted",
+        "message": "The node was low on resource: ephemeral-storage."
+      }
+    },
+    {
+      "metadata": {
+        "name": "whoami-5d8c7b6f9-b8d4k",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed001c",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "whoami",
+          "pod-template-hash": "5d8c7b6f9"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "whoami-5d8c7b6f9",
+            "uid": "00000000-0000-0000-0000-00005eed001d",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "whoami",
+            "image": "traefik/whoami:v1.10.3",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP",
+                "name": "web"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.9",
+        "podIPs": [
+          {
+            "ip": "10.42.1.9"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "whoami",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/traefik/whoami:v1.10.3",
+            "imageID": "traefik/whoami@sha256:919aae36f2bc5bf08aba42b6510cb6e4919aae36f2bc5bf08aba42b6510cb6e4",
+            "containerID": "containerd://0ae44170b4cd5ead93da76d4028851980ae44170b4cd5ead93da76d402885198",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "whoami-5d8c7b6f9-zr2fn",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed001e",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "whoami",
+          "pod-template-hash": "5d8c7b6f9"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "whoami-5d8c7b6f9",
+            "uid": "00000000-0000-0000-0000-00005eed001f",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "whoami",
+            "image": "traefik/whoami:v1.10.3",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP",
+                "name": "web"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-02"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.53",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.53"
+          }
+        ],
+        "podIP": "10.42.1.10",
+        "podIPs": [
+          {
+            "ip": "10.42.1.10"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "whoami",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/traefik/whoami:v1.10.3",
+            "imageID": "traefik/whoami@sha256:919aae36f2bc5bf08aba42b6510cb6e4919aae36f2bc5bf08aba42b6510cb6e4",
+            "containerID": "containerd://0ae44170b4cd5ead93da76d4028851980ae44170b4cd5ead93da76d402885198",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "broken-api-5c6d7e8f9-zz1x2",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0020",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "broken-api",
+          "pod-template-hash": "5c6d7e8f9"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "broken-api-5c6d7e8f9",
+            "uid": "00000000-0000-0000-0000-00005eed0021",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "api",
+            "image": "ghcr.io/acme-lab/broken-api:2.3.1",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP",
+                "name": "http"
+              }
+            ]
+          },
+          {
+            "name": "log-shipper",
+            "image": "fluent/fluent-bit:3.2.2",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-03"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.54",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.54"
+          }
+        ],
+        "podIP": "10.42.2.4",
+        "podIPs": [
+          {
+            "ip": "10.42.2.4"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "api",
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s"
+              }
+            },
+            "ready": false,
+            "restartCount": 14,
+            "image": "ghcr.io/acme-lab/broken-api:2.3.1",
+            "imageID": "ghcr.io/acme-lab/broken-api@sha256:5c36aef7afb45d959b585c3b6b4cf4f45c36aef7afb45d959b585c3b6b4cf4f4",
+            "containerID": "containerd://5513b352dfe9554191a3a38db7b6dcb65513b352dfe9554191a3a38db7b6dcb6",
+            "started": false,
+            "lastState": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "startedAt": "2026-11-02T10:14:07Z",
+                "finishedAt": "2026-11-02T10:14:07Z"
+              }
+            }
+          },
+          {
+            "name": "log-shipper",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/fluent/fluent-bit:3.2.2",
+            "imageID": "fluent/fluent-bit@sha256:8daef313125753d2a968837f7508dafe8daef313125753d2a968837f7508dafe",
+            "containerID": "containerd://098d6007cf7b5074958e36fcbae0f91c098d6007cf7b5074958e36fcbae0f91c",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "report-builder-7b9d8c6f5-pq9rs",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0022",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "report-builder",
+          "pod-template-hash": "7b9d8c6f5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "report-builder-7b9d8c6f5",
+            "uid": "00000000-0000-0000-0000-00005eed0023",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "batch",
+            "image": "python:3.13-slim",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "Unschedulable",
+            "message": "0/3 nodes are available: 3 Insufficient memory."
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "old-site-6f7d8e9c4-tt4uv",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0024",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "old-site",
+          "pod-template-hash": "6f7d8e9c4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "old-site-6f7d8e9c4",
+            "uid": "00000000-0000-0000-0000-00005eed0025",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ],
+        "deletionTimestamp": "2026-11-02T10:14:07Z",
+        "deletionGracePeriodSeconds": 30
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "nginx:1.27-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP",
+                "name": "http"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "10.42.0.10",
+        "podIPs": [
+          {
+            "ip": "10.42.0.10"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "docker.io/library/nginx:1.27-alpine",
+            "imageID": "nginx@sha256:45e03e5c1f785944a440cb073355824f45e03e5c1f785944a440cb073355824f",
+            "containerID": "containerd://5e67905a6cf65504b0496cd94bbb6d4d5e67905a6cf65504b0496cd94bbb6d4d",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "home-assistant-0",
+        "namespace": "homeassistant",
+        "uid": "00000000-0000-0000-0000-00005eed0026",
+        "resourceVersion": "183920",
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "labels": {
+          "app": "home-assistant",
+          "statefulset.kubernetes.io/pod-name": "home-assistant-0",
+          "apps.kubernetes.io/pod-index": "0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "home-assistant",
+            "uid": "00000000-0000-0000-0000-00005eed0027",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "home-assistant",
+            "image": "ghcr.io/home-assistant/home-assistant:2026.11.3",
+            "imagePullPolicy": "IfNotPresent",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "ports": [
+              {
+                "containerPort": 8123,
+                "protocol": "TCP",
+                "name": "http"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "dnsPolicy": "ClusterFirstWithHostNet",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "nodeName": "k3s-01",
+        "hostNetwork": true
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2026-11-02T10:14:07Z",
+        "hostIP": "192.168.1.52",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "podIP": "192.168.1.52",
+        "podIPs": [
+          {
+            "ip": "192.168.1.52"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-11-02T10:14:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "home-assistant",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-02T10:14:07Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/home-assistant/home-assistant:2026.11.3",
+            "imageID": "ghcr.io/home-assistant/home-assistant@sha256:9bfbed4efde05dc79925af3e9a5531659bfbed4efde05dc79925af3e9a553165",
+            "containerID": "containerd://3d92d4dfd4d451c2824419053123c7e63d92d4dfd4d451c2824419053123c7e6",
+            "started": true,
+            "lastState": {}
+          }
+        ]
+      }
+    }
+  ]
+}

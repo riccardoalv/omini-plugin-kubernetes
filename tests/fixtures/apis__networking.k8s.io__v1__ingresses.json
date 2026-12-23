@@ -1,0 +1,324 @@
+{
+  "kind": "IngressList",
+  "apiVersion": "networking.k8s.io/v1",
+  "metadata": {
+    "resourceVersion": "184467"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "grafana",
+        "namespace": "monitoring",
+        "uid": "00000000-0000-0000-0000-00005eed0040",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "grafana.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "grafana",
+                      "port": {
+                        "name": "service"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "grafana.home.lan"
+            ],
+            "secretName": "grafana-tls"
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "jellyfin",
+        "namespace": "media",
+        "uid": "00000000-0000-0000-0000-00005eed0041",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "jellyfin.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "jellyfin",
+                      "port": {
+                        "number": 8096
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "host": "Watch.Example.net",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "jellyfin",
+                      "port": {
+                        "number": 8096
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "jellyfin.home.lan"
+            ],
+            "secretName": "jellyfin-tls"
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "home-assistant",
+        "namespace": "homeassistant",
+        "uid": "00000000-0000-0000-0000-00005eed0042",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z",
+        "annotations": {
+          "traefik.ingress.kubernetes.io/router.tls": "true",
+          "traefik.ingress.kubernetes.io/router.entrypoints": "websecure"
+        }
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "ha.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "home-assistant",
+                      "port": {
+                        "number": 8123
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "broken-api",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0043",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "api.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/v2",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "broken-api",
+                      "port": {
+                        "number": 8080
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "docs",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0044",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "docs.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "docs",
+                      "port": {
+                        "number": 443
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "missing-backend",
+        "namespace": "apps",
+        "uid": "00000000-0000-0000-0000-00005eed0045",
+        "resourceVersion": "90211",
+        "generation": 1,
+        "creationTimestamp": "2026-11-02T10:14:07Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "ghost.home.lan",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "no-such-service",
+                      "port": {
+                        "number": 80
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "ip": "192.168.1.52"
+            },
+            {
+              "ip": "192.168.1.53"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

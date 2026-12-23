@@ -1,0 +1,381 @@
+{
+  "kind": "NodeList",
+  "apiVersion": "v1",
+  "metadata": {
+    "resourceVersion": "184467"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "k3s-01",
+        "uid": "00000000-0000-0000-0000-00005eed0001",
+        "resourceVersion": "184001",
+        "creationTimestamp": "2026-09-20T18:02:11Z",
+        "labels": {
+          "beta.kubernetes.io/arch": "amd64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "k3s-01",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "k3s",
+          "node-role.kubernetes.io/control-plane": "true",
+          "node-role.kubernetes.io/etcd": "true",
+          "node-role.kubernetes.io/master": "true"
+        },
+        "annotations": {
+          "alpha.kubernetes.io/provided-node-ip": "192.168.1.52",
+          "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"6a:1f:3c:9e:22:b0\"}",
+          "flannel.alpha.coreos.com/backend-type": "vxlan",
+          "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+          "flannel.alpha.coreos.com/public-ip": "192.168.1.52",
+          "k3s.io/hostname": "k3s-01",
+          "k3s.io/internal-ip": "192.168.1.52",
+          "k3s.io/node-args": "[\"server\"]",
+          "node.alpha.kubernetes.io/ttl": "0",
+          "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "finalizers": [
+          "wrangler.cattle.io/node"
+        ]
+      },
+      "spec": {
+        "podCIDR": "10.42.0.0/24",
+        "podCIDRs": [
+          "10.42.0.0/24"
+        ],
+        "providerID": "k3s://k3s-01"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "4",
+          "ephemeral-storage": "61611820Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "16318588Ki",
+          "pods": "110"
+        },
+        "allocatable": {
+          "cpu": "4",
+          "ephemeral-storage": "59936810785",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "16318588Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoMemoryPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoDiskPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoPIDPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "192.168.1.52"
+          },
+          {
+            "type": "InternalIP",
+            "address": "2001:db8:1::52"
+          },
+          {
+            "type": "Hostname",
+            "address": "k3s-01"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "machineID": "00000000000000000000000000000001",
+          "systemUUID": "00000000-0000-0000-0000-0000000003e9",
+          "bootID": "00000000-0000-0000-0000-0000000007d1",
+          "kernelVersion": "6.8.0-49-generic",
+          "osImage": "Ubuntu 24.04.1 LTS",
+          "containerRuntimeVersion": "containerd://1.7.23-k3s2",
+          "kubeletVersion": "v1.31.4+k3s1",
+          "kubeProxyVersion": "v1.31.4+k3s1",
+          "operatingSystem": "linux",
+          "architecture": "amd64"
+        },
+        "images": []
+      }
+    },
+    {
+      "metadata": {
+        "name": "k3s-02",
+        "uid": "00000000-0000-0000-0000-00005eed0002",
+        "resourceVersion": "184001",
+        "creationTimestamp": "2026-09-20T18:02:11Z",
+        "labels": {
+          "beta.kubernetes.io/arch": "amd64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "k3s-02",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "k3s"
+        },
+        "annotations": {
+          "alpha.kubernetes.io/provided-node-ip": "192.168.1.53",
+          "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"6a:1f:3c:9e:22:b0\"}",
+          "flannel.alpha.coreos.com/backend-type": "vxlan",
+          "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+          "flannel.alpha.coreos.com/public-ip": "192.168.1.53",
+          "k3s.io/hostname": "k3s-02",
+          "k3s.io/internal-ip": "192.168.1.53",
+          "k3s.io/node-args": "[\"agent\"]",
+          "node.alpha.kubernetes.io/ttl": "0",
+          "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "finalizers": [
+          "wrangler.cattle.io/node"
+        ]
+      },
+      "spec": {
+        "podCIDR": "10.42.1.0/24",
+        "podCIDRs": [
+          "10.42.1.0/24"
+        ],
+        "providerID": "k3s://k3s-02"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "ephemeral-storage": "61611820Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "32791956Ki",
+          "pods": "110"
+        },
+        "allocatable": {
+          "cpu": "8",
+          "ephemeral-storage": "59936810785",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "32791956Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoMemoryPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "True",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasDiskPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoPIDPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "192.168.1.53"
+          },
+          {
+            "type": "Hostname",
+            "address": "k3s-02"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "machineID": "00000000000000000000000000000002",
+          "systemUUID": "00000000-0000-0000-0000-0000000003ea",
+          "bootID": "00000000-0000-0000-0000-0000000007d2",
+          "kernelVersion": "6.8.0-49-generic",
+          "osImage": "Ubuntu 24.04.1 LTS",
+          "containerRuntimeVersion": "containerd://1.7.23-k3s2",
+          "kubeletVersion": "v1.31.4+k3s1",
+          "kubeProxyVersion": "v1.31.4+k3s1",
+          "operatingSystem": "linux",
+          "architecture": "amd64"
+        },
+        "images": []
+      }
+    },
+    {
+      "metadata": {
+        "name": "k3s-03",
+        "uid": "00000000-0000-0000-0000-00005eed0003",
+        "resourceVersion": "184001",
+        "creationTimestamp": "2026-09-20T18:02:11Z",
+        "labels": {
+          "beta.kubernetes.io/arch": "amd64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "k3s-03",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "k3s"
+        },
+        "annotations": {
+          "alpha.kubernetes.io/provided-node-ip": "192.168.1.54",
+          "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"6a:1f:3c:9e:22:b0\"}",
+          "flannel.alpha.coreos.com/backend-type": "vxlan",
+          "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+          "flannel.alpha.coreos.com/public-ip": "192.168.1.54",
+          "k3s.io/hostname": "k3s-03",
+          "k3s.io/internal-ip": "192.168.1.54",
+          "k3s.io/node-args": "[\"agent\"]",
+          "node.alpha.kubernetes.io/ttl": "0",
+          "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "finalizers": [
+          "wrangler.cattle.io/node"
+        ]
+      },
+      "spec": {
+        "podCIDR": "10.42.2.0/24",
+        "podCIDRs": [
+          "10.42.2.0/24"
+        ],
+        "providerID": "k3s://k3s-03",
+        "unschedulable": true,
+        "taints": [
+          {
+            "key": "node.kubernetes.io/unschedulable",
+            "effect": "NoSchedule",
+            "timeAdded": "2026-11-02T10:14:07Z"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "cpu": "4",
+          "ephemeral-storage": "61611820Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "8039268Ki",
+          "pods": "110"
+        },
+        "allocatable": {
+          "cpu": "4",
+          "ephemeral-storage": "59936810785",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "8039268Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoMemoryPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoDiskPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "KubeletHasNoPIDPressure",
+            "message": "kubelet has sufficient resources"
+          },
+          {
+            "type": "Ready",
+            "status": "Unknown",
+            "lastHeartbeatTime": "2026-11-02T10:14:07Z",
+            "lastTransitionTime": "2026-11-02T10:14:07Z",
+            "reason": "NodeStatusUnknown",
+            "message": "Kubelet stopped posting node status."
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "192.168.1.54"
+          },
+          {
+            "type": "Hostname",
+            "address": "k3s-03"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "machineID": "00000000000000000000000000000003",
+          "systemUUID": "00000000-0000-0000-0000-0000000003eb",
+          "bootID": "00000000-0000-0000-0000-0000000007d3",
+          "kernelVersion": "6.1.0-27-amd64",
+          "osImage": "Debian GNU/Linux 12 (bookworm)",
+          "containerRuntimeVersion": "containerd://1.7.23-k3s2",
+          "kubeletVersion": "v1.31.4+k3s1",
+          "kubeProxyVersion": "v1.31.4+k3s1",
+          "operatingSystem": "linux",
+          "architecture": "amd64"
+        },
+        "images": []
+      }
+    }
+  ]
+}

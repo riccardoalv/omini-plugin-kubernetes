@@ -1,0 +1,62 @@
+id: kubernetes
+name: Kubernetes
+version: 0.1.0
+protocol: 1
+entrypoint: main.py
+timeout_s: 120
+description: >-
+  Kubernetes clusters (k3s, k8s) through the API server with a read-only
+  ServiceAccount token: each node as the machine it runs on (found on the map
+  by its address), with its operating system, CPUs, memory, roles, kubelet
+  version and readiness; every pod under the node that runs it, with its
+  namespace, images, state, restarts and pod IP; and each Service an Ingress
+  or a Traefik IngressRoute publishes as an app under the pods that serve it,
+  with its host names and URLs (https with TLS). A pod that publishes ports on
+  its node (hostPort, the host network, a LoadBalancer Service) is the app the
+  network scan finds there. Read-only.
+author: Omini
+homepage: https://github.com/riccardoalv/omini-plugin-kubernetes
+fields:
+  - key: url
+    type: url
+    label: API server address
+    required: true
+    help: >-
+      The Kubernetes API, e.g. https://192.168.1.52:6443 (port 6443 is used when
+      none is given). On k3s, any server node.
+  - key: token
+    type: secret
+    label: ServiceAccount token
+    required: true
+    help: >-
+      The token of a read-only ServiceAccount: apply the YAML in the plugin's
+      README and read the token with the command there.
+  - key: system_pods
+    type: bool
+    label: Show system pods
+    default: true
+    help: >-
+      Draw the pods of the kube-system namespace (CoreDNS, Traefik, the metrics
+      server...) too. Off: only the pods of your own namespaces.
+  - key: verify_tls
+    type: bool
+    label: Verify the TLS certificate
+    default: false
+    group: Advanced
+    help: >-
+      k3s and kubeadm sign the API's certificate with the cluster's own CA; turn
+      this on if your system trusts it, or give the CA below.
+  - key: ca_cert
+    type: string
+    label: Cluster CA certificate
+    group: Advanced
+    help: >-
+      Optional: the CA that signs the API's certificate, in PEM or base64 (the
+      certificate-authority-data of a kubeconfig). Given, the certificate is
+      always verified against it.
+  - key: timeout_s
+    type: int
+    label: Timeout (seconds)
+    default: 15
+    group: Advanced
+    help: How long to wait for each answer of the API (5 to 120); a refused connection or a busy API is asked again.

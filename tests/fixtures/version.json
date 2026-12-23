@@ -1,0 +1,11 @@
+{
+  "major": "1",
+  "minor": "31",
+  "gitVersion": "v1.31.4+k3s1",
+  "gitCommit": "a562d090b0a1c8e1e3f8b7c3b9a6e0d2c1f4b5a6",
+  "gitTreeState": "clean",
+  "buildDate": "2026-10-11T12:15:33Z",
+  "goVersion": "go1.22.9",
+  "compiler": "gc",
+  "platform": "linux/amd64"
+}
