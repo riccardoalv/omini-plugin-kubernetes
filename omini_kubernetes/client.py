@@ -112,7 +112,8 @@ def tls_context(ca: str) -> ssl.SSLContext:
         + "\n-----END CERTIFICATE-----\n"
         for b in blocks
     )
-    ctx = ssl.create_default_context()
+    # Only the cluster's CA: a public CA must not vouch for the API server.
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     try:
         ctx.load_verify_locations(cadata=pem)
     except ssl.SSLError as e:

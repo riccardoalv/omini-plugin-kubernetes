@@ -1,6 +1,6 @@
 id: kubernetes
 name: Kubernetes
-version: 0.1.0
+version: 0.1.1
 protocol: 1
 entrypoint: main.py
 timeout_s: 120
