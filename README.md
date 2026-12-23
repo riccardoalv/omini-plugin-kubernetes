@@ -1,10 +1,10 @@
 # omini-plugin-kubernetes
 
-[Omini](https://github.com/riccardoalv/omini) plugin for **Kubernetes** (k3s, kubeadm, and other clusters): it reads the API server with a **read-only ServiceAccount token** and reports each **node** as the machine it runs on, every **pod under the node that runs it** (like the Docker plugin's containers), and each Service an **Ingress** or a **Traefik IngressRoute** publishes as an **app under the pods that serve it**, with its host names and URLs.
+[Omini](https://github.com/riccardoalv/omini) plugin for **Kubernetes** (k3s, kubeadm, and other clusters): it reads the API server with a **read-only ServiceAccount token** and reports each **node** as the machine it runs on, every **pod under the node that runs it** (like the Docker plugin's containers), with the URLs an **Ingress** or a **Traefik IngressRoute** publishes to it.
 
 It reads with `GET` requests only, through a ClusterRole that can only `get` and `list`: it never creates, changes, deletes, executes or reads logs or Secrets.
 
-Needs **Omini 1.12 or later** (it links pods to their node and apps to their pods by key, `Neighbor.remote_key`, which came with container networks).
+Needs **Omini 1.12 or later** (it links pods to their node by key, `Neighbor.remote_key`, which came with container networks).
 
 > **Experimental.** Built from the Kubernetes API documentation and tested against answers shaped like a k3s v1.31 cluster's (anonymized), not against a live cluster yet. Reports from real clusters are welcome.
 
@@ -16,8 +16,8 @@ Needs **Omini 1.12 or later** (it links pods to their node and apps to their pod
 | Pods: namespace, owner, node, phase, containers, images, ports, readiness, restarts, pod IP (`/api/v1/pods`) | One device per pod, under its node |
 | Services: type, ports, selector, load balancer addresses (`/api/v1/services`) | From an Ingress to its pods; LoadBalancer ports |
 | EndpointSlices: the pods behind each Service, and their ports (`/apis/discovery.k8s.io/v1/endpointslices`) | Which pods serve an Ingress |
-| Ingresses: hosts, paths, backends, TLS (`/apis/networking.k8s.io/v1/ingresses`) | Apps |
-| Traefik IngressRoutes: `Host()` rules, services, entry points, TLS (`/apis/traefik.io/v1alpha1/ingressroutes` and the older `/apis/traefik.containo.us/v1alpha1/ingressroutes`) | Apps |
+| Ingresses: hosts, paths, backends, TLS (`/apis/networking.k8s.io/v1/ingresses`) | The URLs of the pods behind them |
+| Traefik IngressRoutes: `Host()` rules, services, entry points, TLS (`/apis/traefik.io/v1alpha1/ingressroutes` and the older `/apis/traefik.containo.us/v1alpha1/ingressroutes`) | The URLs of the pods behind them |
 
 Only the API version (`/version`, readable by any account) and the nodes are essential; the rest is read when the token may and the cluster has it. A cluster without Traefik's CRDs answers 404 for IngressRoutes: they are skipped quietly.
 
@@ -42,7 +42,7 @@ Each pod is a device (`Kubernetes pod`) hung **under the node that runs it** by 
 
 The **pod IP** is shown in its containers' descriptions only, never as the pod's address: like a Docker bridge address it is private to the cluster (`10.42.x.x` on every k3s cluster), and a pod on the host network has its node's address, so either would merge unrelated devices. A pod therefore has no address of its own on the map: it is drawn as a container under its node.
 
-**System pods** (the `kube-system` namespace: CoreDNS, Traefik, the metrics server, k3s's ServiceLB and local-path provisioner) are shown by default, since they are part of what runs on the machine; turn **Show system pods** off to draw only your own namespaces' pods (and the apps they serve).
+**System pods** (the `kube-system` namespace: CoreDNS, Traefik, the metrics server, k3s's ServiceLB and local-path provisioner) are shown by default, since they are part of what runs on the machine; turn **Show system pods** off to draw only your own namespaces' pods.
 
 ### Ports on the node
 
@@ -56,29 +56,26 @@ A pod that publishes ports on its node is the app Omini's network scan finds the
 
 k3s's ServiceLB pods (`svclb-*`, label `svccontroller.k3s.cattle.io/svcname`) only forward a LoadBalancer Service's ports to its pods: they are drawn as plain containers, and the Service's pods (Traefik, for k3s's own) publish those ports. Home Assistant on the host network with port 8123 is then the Home Assistant app the scan finds on its node, carrying the pod; Traefik is the app on the nodes' ports 80 and 443.
 
-### Apps: Ingresses and IngressRoutes
+### URLs: Ingresses and IngressRoutes
 
-Each host of an Ingress, and each `Host()` of a Traefik IngressRoute, is followed to the pods that serve it: **Ingress → Service → its EndpointSlices → pods** (without EndpointSlices, the Service's selector picks the pods). The hosts that lead to one Service are **one app** (a device `Kubernetes ingress` keyed `k8s:app:<namespace>/<service>`), hung **under the pods that serve it** (the ready ones first), with:
-
-- `container`: its host names (`jellyfin.home.lan, watch.example.net`), the image of the container that listens on the target port (Omini names and draws the app after it: `jellyfin/jellyfin` is Jellyfin), the namespace, `running` or `not ready`, the pods behind it and how many are ready (`1/1 replicas`), and one port: **443 with TLS, else 80**, to the pod's target port (`443/tcp → 8096`).
-- A service per URL (`https://jellyfin.home.lan/`, `http://api.home.lan/v2`), with the Ingress or IngressRoute it comes from, running while a pod is ready.
+Each host of an Ingress, and each `Host()` of a Traefik IngressRoute, is followed to the pods that serve it: **Ingress → Service → its EndpointSlices → pods** (without EndpointSlices, the Service's selector picks the pods). Each URL becomes **a service of every pod behind it**, after its containers: `https://jellyfin.home.lan/`, described as `Ingress media/jellyfin → service jellyfin`, running while that pod is ready. An Ingress makes no device of its own, so a pod stays **one entry under its node** (in the node's list of apps and containers) however it is reached; a pod that also publishes ports on its node stays the app the scan finds there, with its URLs.
 
 A URL is `https` when the host is under the Ingress's `spec.tls` (an entry without hosts covers them all) or Traefik's annotations ask for TLS (`traefik.ingress.kubernetes.io/router.tls: "true"`, or the `websecure` entry point); for an IngressRoute, when it has a `tls` section or uses the `websecure` entry point. An Ingress rule without a host is named after its load balancer's address.
 
 Traefik rules are parsed for `Host(...)` and `HostHeader(...)`: ``Host(`a`) || Host(`b`)``, Traefik v2's ``Host(`a`, `b`)`` and rules combined with paths (``Host(`a`) && PathPrefix(`/api`)``) give each host; `!Host(...)`, `HostRegexp(...)` and `HostSNI(...)` name no single host and are skipped. The same IngressRoute in both API groups is read once.
 
-Left out: a Service of type `ExternalName`, a backend that is a resource rather than a Service, a TraefikService (the dashboard's `api@internal`), a wildcard host, a Service with no pods, and a Service whose pods already publish ports on their node (they are already that app).
+Left out: a Service of type `ExternalName`, a backend that is a resource rather than a Service, a TraefikService (the dashboard's `api@internal`), a wildcard host, and a Service with no pods.
 
 ### What Omini shows
 
 | On the map | From |
 |---|---|
 | The node's machine (from the scan, Proxmox...) with its OS, CPUs, memory and the kubelet's state in its panel | A node |
-| A container under it per pod, with the pod's namespace, image and state; folded into a bubble above the fold threshold | A pod |
-| An app under a pod, with its icon (by its image) and its host names in the **Container** section; offline while no pod behind it is ready | An Ingress or IngressRoute |
+| A container under it per pod, with the pod's namespace, image and state, and its icon by its image; folded into a bubble above the fold threshold | A pod |
+| The URLs among the pod's services, running while it is ready | An Ingress or IngressRoute |
 | The app the scan found on the node's port, carrying the pod | A pod with a hostPort, on the host network, or behind a LoadBalancer |
 
-The app of an Ingress has **no "Open" button yet**: Omini makes web links from what its network scan finds on an address and port, and the Ingress's host (`https://grafana.home.lan`) is neither. Its URLs are in the integration's data and listed as the app's host names.
+An Ingress's URL has **no "Open" button yet**: Omini makes web links from what its network scan finds on an address and port, and the Ingress's host (`https://grafana.home.lan`) is neither. The URLs are listed among the pod's services.
 
 ## Install
 
@@ -173,7 +170,7 @@ kubectl -n omini get secret omini -o jsonpath='{.data.ca\.crt}'
 |---|---|---|
 | API server address | `https://192.168.1.52:6443` | Without a scheme, `https://`; without a port, 6443. On k3s, any server node (or a load balancer in front of them) |
 | ServiceAccount token | `eyJhbGciOi…` | Stored encrypted by Omini, sent only as `Authorization: Bearer`, never logged. One copied from the Secret without `base64 -d` is decoded |
-| Show system pods | on | Off: the `kube-system` namespace's pods (and the apps they serve) are left out |
+| Show system pods | on | Off: the `kube-system` namespace's pods (and the URLs they serve) are left out |
 | Verify the TLS certificate (Advanced) | off | On: the system's trusted CAs check the API's certificate |
 | Cluster CA certificate (Advanced) | `LS0tLS1CRUdJTi…` | PEM (its line breaks may be lost when pasted) or base64 of it. Given, the certificate is always checked against it |
 | Timeout, seconds (Advanced) | `15` | How long to wait for each answer (5 to 120). A refused connection or a busy API (429, 503) is asked again, twice, with a pause; a read that timed out, once |
@@ -196,8 +193,7 @@ IPv6 is first-class: a node's IPv6 InternalIP is among its addresses (a dual-sta
 
 ## Known limitations
 
-- **No "Open" button on Ingress apps** yet (see [What Omini shows](#what-omini-shows)): Omini's model has no field for an app's URL that a plugin can give. Its host names are shown in the app's Container section.
-- **Several Ingresses to one Service are one app**, and two Services served by the same pods on the same port (443 or 80) show one of them: Omini draws one app per machine (here, the pod) and port.
+- **No "Open" button for Ingress URLs** yet (see [What Omini shows](#what-omini-shows)): Omini's model has no field for an app's URL that a plugin can give. They are listed among the pod's services.
 - **No MAC address for nodes**: Kubernetes has none. A node is merged by its InternalIP; one whose InternalIP is not on a network Omini sees stays a node of its own, with its pods below it.
 - **No live CPU or memory use** of nodes or pods: that is the metrics server's API (`metrics.k8s.io`), not read in this first version. Uptimes are not reported either (the API has the node's creation time, not its boot time).
 - **NodePort Services** are not shown as ports on the nodes (a LoadBalancer's are); nor are `IngressRouteTCP`/`IngressRouteUDP`, Gateway API routes (`HTTPRoute`) or other ingress controllers' own resources (an `Ingress` of any class is read).

@@ -1,6 +1,6 @@
 id: kubernetes
 name: Kubernetes
-version: 0.2.0
+version: 0.3.0
 protocol: 1
 entrypoint: main.py
 timeout_s: 120
@@ -9,9 +9,8 @@ description: >-
   ServiceAccount token: each node as the machine it runs on (found on the map
   by its address), with its operating system, CPUs, memory, roles, kubelet
   version and readiness; every pod under the node that runs it, with its
-  namespace, images, state, restarts and pod IP; and each Service an Ingress
-  or a Traefik IngressRoute publishes as an app under the pods that serve it,
-  with its host names and URLs (https with TLS). A pod that publishes ports on
+  namespace, images, state, restarts and pod IP, and the URLs an Ingress or a
+  Traefik IngressRoute publishes to it (https with TLS). A pod that publishes ports on
   its node (hostPort, the host network, a LoadBalancer Service) is the app the
   network scan finds there. Read-only.
 author: Omini

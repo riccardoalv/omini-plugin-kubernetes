@@ -1,16 +1,14 @@
 """Turns Kubernetes API answers into Omini devices: one per cluster node
 (merged by its address into the machine already on the map), one per pod,
-hung under the node that runs it, and one per Service an Ingress or a
-Traefik IngressRoute publishes, hung under the pods that serve it.
+hung under the node that runs it.
 
 A pod is a container (Device.container) without an address of its own:
 its pod IP is private to the cluster, like a Docker bridge address, and a
 pod on the host network shares its node's. A pod that publishes ports on its
-node (hostPort, or the host network) is the app the network scan finds
-there, as a Docker container is. An app published through an Ingress is a
-container too, whose port is the Ingress port (443 with TLS, else 80) and
-whose host is the pod that serves it, so Omini draws it as an app below
-that pod, named and drawn after the pod's image."""
+node (hostPort, the host network, or a LoadBalancer Service) is the app the
+network scan finds there, as a Docker container is. The URLs an Ingress or a
+Traefik IngressRoute publishes are services of the pods behind them: a pod
+stays one entry under its node however it is reached."""
 
 from __future__ import annotations
 
@@ -536,34 +534,20 @@ def backend(
     return Backend(pods=found, target=target) if found else None
 
 
-def serving_image(pods: list[Pod], target: int | None) -> str | None:
-    """The image of the container that listens on the target port, else the
-    pod's first container's."""
-    for p in pods:
-        containers = [c for c in (p.raw.get("spec") or {}).get("containers") or [] if c]
-        for c in containers:
-            if target and any(
-                isinstance(x, dict) and x.get("containerPort") == target
-                for x in c.get("ports") or []
-            ):
-                return image_name(c.get("image"))
-        if containers:
-            return image_name(containers[0].get("image"))
-    return None
-
-
-def app_devices(
+def ingress_urls(
     routes: list[Route],
     services: dict[tuple[str, str], dict[str, Any]],
     slices: dict[tuple[str, str], list[dict[str, Any]]],
     pods: dict[tuple[str, str], Pod],
-) -> list[Device]:
-    """One app per Service an Ingress or IngressRoute publishes, hung under
-    the pods that serve it (the ready ones first)."""
+) -> dict[str, set[str]]:
+    """Each URL an Ingress or IngressRoute publishes becomes a Service of
+    every pod behind it, running while that pod is ready: a pod stays one
+    container under its node however it is reached. Returns the URLs each
+    pod got, by its key."""
     grouped: dict[tuple[str, str], list[Route]] = defaultdict(list)
     for r in routes:
         grouped[(r.namespace, r.service)].append(r)
-    out: list[Device] = []
+    served: dict[str, set[str]] = defaultdict(set)
     for (ns, svc_name), rs in sorted(grouped.items()):
         b = None
         for r in rs:
@@ -573,62 +557,26 @@ def app_devices(
         if b is None:
             log.info("%s: no pods behind service %s/%s", rs[0].source, ns, svc_name)
             continue
-        if any(p.publishes for p in b.pods):
-            # It is already the app the scan finds on its node's port.
-            log.info("service %s/%s: its pods publish ports on their node", ns, svc_name)
-            continue
-        hosts = list(dict.fromkeys(r.host for r in rs))  # as the routes list them
-        urls = sorted({r.url for r in rs})
-        tls = any(r.tls for r in rs)
-        image = serving_image(b.pods, b.target)
-        ready = sum(1 for p in b.pods if p.ready)
-        port = 443 if tls else 80
-        order = sorted(b.pods, key=lambda p: (not p.ready, p.key))
-        sources = sorted({r.source for r in rs})
-        out.append(
-            Device(
-                key=f"k8s:app:{ns}/{svc_name}",
-                name=hosts[0],
-                role="server",
-                vendor=VENDOR,
-                model="Kubernetes ingress",
-                os_version=image,
-                services=[
+        sources: dict[str, set[str]] = defaultdict(set)
+        for r in rs:
+            sources[r.url].add(r.source)
+        for pod in b.pods:
+            if pod.device is None:
+                continue
+            have = list(pod.device.services or [])
+            for url in sorted(sources):
+                if any(s.name == url for s in have):
+                    continue
+                have.append(
                     Service(
                         name=url,
-                        description=f"{', '.join(sources)} → service {svc_name}",
-                        running=ready > 0,
+                        description=f"{', '.join(sorted(sources[url]))} → service {svc_name}",
+                        running=pod.ready,
                     )
-                    for url in urls
-                ],
-                neighbors=[
-                    Neighbor(
-                        local_port="https" if tls else "http",
-                        protocol="other",
-                        remote_name=p.name,
-                        remote_key=p.key,
-                        remote_platform=VENDOR,
-                    )
-                    for p in order
-                ],
-                container=Container(
-                    name=", ".join(hosts),
-                    image=image,
-                    stack=ns,
-                    state="running" if ready else "not ready",
-                    replicas=len(b.pods),
-                    running=ready,
-                    ports=[
-                        ContainerPort(
-                            port=port,
-                            protocol="tcp",
-                            target_port=b.target if b.target and b.target != port else None,
-                        )
-                    ],
-                ),
-            )
-        )
-    return out
+                )
+                served[pod.key].add(url)
+            pod.device.services = have
+    return served
 
 
 def lb_addresses(svc: dict[str, Any]) -> list[str]:
@@ -694,7 +642,8 @@ class Cluster:
     pods: int = 0
     system: int = 0
     unscheduled: int = 0
-    apps: int = 0
+    urls: int = 0  # the URLs Ingresses and IngressRoutes publish
+    served: int = 0  # the pods behind them
     ingresses: int = 0
     ingressroutes: int = 0
     missing: list[str] = field(default_factory=list)
@@ -788,9 +737,9 @@ def read_cluster(c: Client, cfg: Config) -> Cluster:
     routes = [r for i in ingresses for r in ingress_routes(i)]
     routes += [r for i in ingressroutes for r in ingressroute_routes(i)]
     cluster.ingresses, cluster.ingressroutes = len(ingresses), len(ingressroutes)
-    apps = app_devices(routes, services, slices, pods)
-    cluster.apps = len(apps)
-    devices += apps
+    served = ingress_urls(routes, services, slices, pods)
+    cluster.served = len(served)
+    cluster.urls = len(set().union(*served.values()))
     return cluster
 
 
@@ -828,7 +777,7 @@ def test(cfg: Config) -> str:
             msg += f" ({cluster.system} in kube-system)"
         if cluster.unscheduled:
             msg += f", {cluster.unscheduled} not on a node yet"
-        msg += f", {plural(cluster.apps, 'app')} published by "
+        msg += f", {plural(cluster.urls, 'URL')} on {plural(cluster.served, 'pod')} from "
         msg += plural(cluster.ingresses, "Ingress")
         msg += f" and {plural(cluster.ingressroutes, 'IngressRoute')}"
         if cluster.missing:

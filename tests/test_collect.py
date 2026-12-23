@@ -102,7 +102,7 @@ def test_pods_hang_under_the_node_that_runs_them(k8s, cfg):
         0,
     )
     assert ct.started_at.isoformat() == "2026-11-02T10:14:07+00:00"
-    [svc] = grafana.services
+    svc = grafana.services[0]  # then the URL its Ingress publishes
     assert (svc.name, svc.running) == ("grafana", True)
     assert svc.description == "docker.io/grafana/grafana:11.4.0 · ready · 10.42.1.6"
 
@@ -153,7 +153,7 @@ def test_replicas_and_daemonsets_get_stable_keys(k8s, cfg):
 def test_a_crashing_pod_says_why(k8s, cfg):
     pod = by_key(collect(cfg))["k8s:pod:apps/broken-api"]
     assert pod.container.state == "CrashLoopBackOff"
-    api, shipper = pod.services
+    api, shipper = pod.services[:2]
     assert api.running is False
     assert api.description == (
         "ghcr.io/acme-lab/broken-api:2.3.1 · CrashLoopBackOff · 14 restarts (last: Error)"
@@ -210,99 +210,80 @@ def test_system_pods_are_shown_by_default_and_can_be_hidden(k8s, cfg):
     assert pods and all(p.container.stack != "kube-system" for p in pods)
 
 
-# --- apps -------------------------------------------------------------------------------
+# --- Ingress and IngressRoute URLs ----------------------------------------------------------
 
 
-def apps(devices):
-    return {d.key: d for d in kinds(devices, "Kubernetes ingress")}
+def urls(device):
+    """The URLs an Ingress or IngressRoute publishes to a pod, by name."""
+    return {s.name: s for s in device.services or [] if "://" in s.name}
 
 
-def test_an_ingress_is_an_app_under_the_pod_that_serves_it(k8s, cfg):
-    app = apps(collect(cfg))["k8s:app:monitoring/grafana"]
-    assert app.name == "grafana.home.lan"
-    # Ingress → Service grafana (port "service") → EndpointSlice → the pod, on 3000.
-    [nb] = app.neighbors
-    assert (nb.protocol, nb.remote_key, nb.local_port) == (
-        "other",
-        "k8s:pod:monitoring/grafana",
-        "https",
-    )
-    ct = app.container
-    assert (ct.name, ct.image, ct.stack, ct.state, ct.replicas, ct.running) == (
-        "grafana.home.lan",
-        "docker.io/grafana/grafana:11.4.0",  # Omini names and draws it after its image
-        "monitoring",
-        "running",
-        1,
-        1,
-    )
-    # TLS: reached on 443, served by the pod on 3000.
-    [port] = ct.ports
-    assert (port.port, port.protocol, port.target_port) == (443, "tcp", 3000)
-    [url] = app.services
+def test_an_ingress_url_is_a_service_of_the_pod_behind_it(k8s, cfg):
+    devices = collect(cfg)
+    # No device of its own: the pod stays one container under its node.
+    assert not [d for d in devices if d.key.startswith("k8s:app:")]
+    grafana = by_key(devices)["k8s:pod:monitoring/grafana"]
+    assert grafana.neighbors[0].remote_key == "k8s:node:k3s-02"
+    assert grafana.container.ports is None  # reached through the Ingress, not its node
+    # Ingress → Service grafana (port "service") → EndpointSlice → the pod.
+    [url] = urls(grafana).values()
     assert (url.name, url.running) == ("https://grafana.home.lan/", True)
     assert url.description == "Ingress monitoring/grafana → service grafana"
-    assert app.host is None and app.ips is None  # it is reached through the Ingress
+    assert grafana.services[0].name == "grafana"  # its containers come first
 
 
-def test_hosts_of_one_service_are_one_app(k8s, cfg):
-    app = apps(collect(cfg))["k8s:app:media/jellyfin"]
-    assert app.container.name == "jellyfin.home.lan, watch.example.net"
-    assert [s.name for s in app.services] == [
+def test_every_host_of_a_service_is_on_its_pod(k8s, cfg):
+    jellyfin = by_key(collect(cfg))["k8s:pod:media/jellyfin"]
+    assert list(urls(jellyfin)) == ["http://watch.example.net/", "https://jellyfin.home.lan/"]
+
+
+def test_an_ingressroute_with_two_hosts_on_both_replicas(k8s, cfg):
+    devices = by_key(collect(cfg))
+    for key in ("k8s:pod:apps/whoami", "k8s:pod:apps/whoami#2"):
+        found = urls(devices[key])
+        assert list(found) == ["http://who.home.lan/", "http://whoami.home.lan/"], key
+        assert all(
+            s.description == "IngressRoute apps/whoami → service whoami" for s in found.values()
+        )
+
+
+def test_a_url_is_down_while_its_pod_is_not_ready(k8s, cfg):
+    pod = by_key(collect(cfg))["k8s:pod:apps/broken-api"]
+    [url] = urls(pod).values()
+    assert (url.name, url.running) == ("http://api.home.lan/v2", False)
+
+
+def test_a_pod_that_publishes_ports_keeps_them_and_gets_its_url(k8s, cfg):
+    # Home Assistant is on the host network: still the app the scan finds on
+    # its node's port 8123, now with the URL its Ingress publishes.
+    ha = by_key(collect(cfg))["k8s:pod:homeassistant/home-assistant-0"]
+    assert [p.port for p in ha.container.ports] == [8123]
+    assert list(urls(ha)) == ["https://ha.home.lan/"]
+
+
+def test_urls_without_pods_of_their_own_are_left_out(k8s, cfg):
+    found = {(d.key, u) for d in collect(cfg) for u in urls(d)}
+    assert {u for _, u in found} == {
+        "http://api.home.lan/v2",
         "http://watch.example.net/",
+        "http://who.home.lan/",
+        "http://whoami.home.lan/",
+        "https://grafana.home.lan/",
+        "https://ha.home.lan/",
         "https://jellyfin.home.lan/",
-    ]
-    assert app.container.ports[0].port == 443  # one of its hosts has TLS
-    assert app.container.ports[0].target_port == 8096
-
-
-def test_an_ingressroute_with_two_hosts_under_both_replicas(k8s, cfg):
-    app = apps(collect(cfg))["k8s:app:apps/whoami"]
-    assert app.name == "whoami.home.lan"
-    assert [s.name for s in app.services] == ["http://who.home.lan/", "http://whoami.home.lan/"]
-    assert [nb.remote_key for nb in app.neighbors] == [
-        "k8s:pod:apps/whoami",
-        "k8s:pod:apps/whoami#2",
-    ]
-    ct = app.container
-    assert (ct.replicas, ct.running, ct.ports[0].port, ct.ports[0].target_port) == (2, 2, 80, None)
-
-
-def test_an_app_whose_pods_are_not_ready_is_down(k8s, cfg):
-    app = apps(collect(cfg))["k8s:app:apps/broken-api"]
-    assert (app.container.state, app.container.running, app.container.replicas) == (
-        "not ready",
-        0,
-        1,
-    )
-    assert app.services[0].name == "http://api.home.lan/v2"
-    assert app.services[0].running is False
-
-
-def test_apps_without_pods_of_their_own_are_left_out(k8s, cfg):
-    found = apps(collect(cfg))
-    assert sorted(found) == [
-        "k8s:app:apps/broken-api",
-        "k8s:app:apps/whoami",
-        "k8s:app:media/jellyfin",
-        "k8s:app:monitoring/grafana",
-    ]
+    }
     # docs: an ExternalName Service; ghost.home.lan: no such Service; the
-    # Traefik dashboard: a TraefikService. Home Assistant is on the host
-    # network: it is already the app the scan finds on its node's port 8123.
+    # Traefik dashboard: a TraefikService.
 
 
 def test_without_endpointslices_the_selector_picks_the_pods(k8s, cfg):
     k8s.errors["/apis/discovery.k8s.io/"] = 403
-    app = apps(collect(cfg))["k8s:app:monitoring/grafana"]
-    assert app.neighbors[0].remote_key == "k8s:pod:monitoring/grafana"
-    # The Service's named targetPort ("grafana") is the container port of that name.
-    assert app.container.ports[0].target_port == 3000
-    whoami = apps(collect(cfg))["k8s:app:apps/whoami"]
-    assert len(whoami.neighbors) == 2
+    devices = by_key(collect(cfg))
+    assert list(urls(devices["k8s:pod:monitoring/grafana"])) == ["https://grafana.home.lan/"]
+    assert urls(devices["k8s:pod:apps/whoami"]) and urls(devices["k8s:pod:apps/whoami#2"])
 
 
-def test_hidden_system_pods_take_their_apps_along(k8s, cfg):
+def test_hidden_system_pods_take_their_urls_along(k8s, cfg):
     k8s.routes["/apis/traefik.io/v1alpha1/ingressroutes"]["items"].append(
         {
             "metadata": {"name": "dns", "namespace": "kube-system"},
@@ -318,10 +299,12 @@ def test_hidden_system_pods_take_their_apps_along(k8s, cfg):
             },
         }
     )
-    assert "k8s:app:kube-system/kube-dns" in apps(collect(cfg))
-    assert "k8s:app:kube-system/kube-dns" not in apps(
-        collect(Config({**cfg, "system_pods": False}))
-    )
+
+    def dns(devices):
+        return [d.key for d in devices if "http://dns.home.lan/" in urls(d)]
+
+    assert dns(collect(cfg)) == ["k8s:pod:kube-system/coredns"]
+    assert dns(collect(Config({**cfg, "system_pods": False}))) == []
 
 
 # --- what is missing or refused -------------------------------------------------------
@@ -330,10 +313,10 @@ def test_hidden_system_pods_take_their_apps_along(k8s, cfg):
 def test_missing_traefik_crds_are_no_error(k8s, cfg, caplog):
     del k8s.routes["/apis/traefik.io/v1alpha1/ingressroutes"]
     with caplog.at_level(logging.WARNING, logger="omini_sdk"):
-        devices = collect(cfg)
+        devices = by_key(collect(cfg))
     assert "/apis/traefik.containo.us/v1alpha1/ingressroutes" in k8s.paths()
-    assert "k8s:app:apps/whoami" not in apps(devices)  # it came from an IngressRoute
-    assert "k8s:app:monitoring/grafana" in apps(devices)
+    assert not urls(devices["k8s:pod:apps/whoami"])  # it came from an IngressRoute
+    assert urls(devices["k8s:pod:monitoring/grafana"])
     assert not [r for r in caplog.records if r.levelno >= logging.WARNING]
 
 
@@ -341,15 +324,14 @@ def test_ingressroutes_of_the_older_api_group(k8s, cfg):
     k8s.routes["/apis/traefik.containo.us/v1alpha1/ingressroutes"] = k8s.routes.pop(
         "/apis/traefik.io/v1alpha1/ingressroutes"
     )
-    assert "k8s:app:apps/whoami" in apps(collect(cfg))
+    assert urls(by_key(collect(cfg))["k8s:pod:apps/whoami"])
 
 
 def test_the_same_ingressroute_in_both_groups_is_one(k8s, cfg):
     k8s.routes["/apis/traefik.containo.us/v1alpha1/ingressroutes"] = k8s.routes[
         "/apis/traefik.io/v1alpha1/ingressroutes"
     ]
-    whoami = apps(collect(cfg))["k8s:app:apps/whoami"]
-    assert len(whoami.services) == 2
+    assert len(urls(by_key(collect(cfg))["k8s:pod:apps/whoami"])) == 2
 
 
 def test_refused_optional_reads_are_listed_by_the_connection_test(k8s, cfg):
@@ -436,7 +418,7 @@ def test_only_reads(k8s, cfg):
 def test_connection_test(k8s, cfg):
     assert connection_test(cfg) == (
         "Connected to Kubernetes v1.31.4+k3s1: 3 nodes, 12 pods (4 in kube-system), "
-        "1 not on a node yet, 4 apps published by 6 Ingresses and 2 IngressRoutes"
+        "1 not on a node yet, 7 URLs on 6 pods from 6 Ingresses and 2 IngressRoutes"
     )
 
 
@@ -458,4 +440,4 @@ def test_the_sdk_accepts_the_devices(k8s, cfg):
     response, code = run.handle(
         json.dumps({"protocol": 1, "action": "collect", "config": dict(cfg), "state_dir": "/tmp/s"})
     )
-    assert code == 0 and len(response["devices"]) == 3 + 12 + 4
+    assert code == 0 and len(response["devices"]) == 3 + 12
